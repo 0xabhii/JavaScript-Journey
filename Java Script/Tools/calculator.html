@@ -1,111 +1,154 @@
-
 <!DOCTYPE html>
 <html>
-<head>
-    <title>My Calculator</title>
-</head>
+  <head></head>
+  <style>
 
-<body>
+    body {
+      background-color: black;
+    }
 
-    <h2>My Calculator</h2>
+    .grey-button {
+      background-color: #333333;
+      border-style: none;
+      color: white;
+      font-family: Arial 26px;
+      margin: 0px 5px 0px 0px;
+      padding: 20px 26px;
+      border-radius: 50px;
+      font-family: 26px arial;
+      font-size: 20px;
+    }
 
-    <input type="text" id="display" readonly>
+    .yellow-button {
+      background-color: #FEA00a;
+      border-style: none;
+      color: white;
+      font-family: Arial 26px;
+      margin: 0px 5px 0px 0px;
+      padding: 20px 24px;
+      border-radius: 50px;
+    }
 
-    <br><br>
 
-    <button onclick="addValue('7')">7</button>
-    <button onclick="addValue('8')">8</button>
-    <button onclick="addValue('9')">9</button>
-    <button onclick="setOperator('/')">/</button>
+  </style>
+  <body>
+    <!-- Create an element to display the calculation. -->
+    <p class="js-calculation"></p>
 
-    <br><br>
+    <p>
+      <button class="grey-button" onclick="
+        updateCalculation('1');
+      ">1</button>
 
-    <button onclick="addValue('4')">4</button>
-    <button onclick="addValue('5')">5</button>
-    <button onclick="addValue('6')">6</button>
-    <button onclick="setOperator('*')">*</button>
+      <button class="grey-button" onclick="
+        updateCalculation('2');
+      ">2</button>
 
-    <br><br>
+      <button class="grey-button" onclick="
+        updateCalculation('3');
+      ">3</button>
 
-    <button onclick="addValue('1')">1</button>
-    <button onclick="addValue('2')">2</button>
-    <button onclick="addValue('3')">3</button>
-    <button onclick="setOperator('-')">-</button>
+      <button class="yellow-button" onclick="
+        updateCalculation(' + ');
+      ">+</button>
+    </p>
 
-    <br><br>
+    <p>
+      <button class="grey-button" onclick="
+        updateCalculation('4');
+      ">4</button>
 
-    <button onclick="addValue('0')">0</button>
-    <button onclick="addValue('.')">.</button>
-    <button onclick="calculate()">=</button>
-    <button onclick="setOperator('+')">+</button>
+      <button class="grey-button" onclick="
+        updateCalculation('5');
+      ">5</button>
 
-    <br><br>
+      <button class="grey-button" onclick="
+        updateCalculation('6');
+      ">6</button>
 
-    <button onclick="clearCalculator()">Clear</button>
+      <button class="yellow-button" onclick="
+        updateCalculation(' - ');
+      ">-</button>
+    </p>
+
+    <p>
+      <button class="grey-button" onclick="
+        updateCalculation('7');
+      ">7</button>
+
+      <button class="grey-button" onclick="
+        updateCalculation('8');
+      ">8</button>
+
+      <button class="grey-button" onclick="
+        updateCalculation('9');
+      ">9</button>
+
+      <button class="yellow-button" onclick="
+        updateCalculation(' * ');
+      ">*</button>
+    </p>
+
+    <p>
+      <button class="grey-button" onclick="
+        updateCalculation('0');
+      ">0</button>
+
+      <button class="grey-button" onclick="
+        updateCalculation('.');
+      ">.</button>
+
+      <button class="grey-button" onclick="
+        // Note: eval() takes a string and runs it as code.
+        // Avoid using eval() in real world projects since
+        // it can potentially be given harmful code to run.
+        // Only use eval() for learning purposes.
+        calculation = eval(calculation);
+
+        // Display the calculation on the page
+        // instead of console.log
+        displayCalculation();
+
+        localStorage.setItem('calculation', calculation);
+      ">=</button>
+
+      <button class="yellow-button" onclick="
+        updateCalculation(' / ');
+      ">/</button>
+    </p>
+
+    <p>
+      <button class="grey-button" onclick="
+        calculation = '';
+
+        // Display the calculation on the page
+        // instead of console.log
+        displayCalculation();
+
+        localStorage.setItem('calculation', calculation);
+      ">Clear</button>
+    </p>
 
     <script>
+      let calculation = localStorage.getItem('calculation') || '';
 
-        let firstNumber = '';
-        let secondNumber = '';
-        let operator = '';
-        let result = '';
+      // Display the calculation when the page first loads.
+      displayCalculation();
 
-        function addValue(value) {
+      function updateCalculation(value) {
+        calculation += value;
 
-            document.getElementById('display').value += value;
+        // Display the calculation on the page
+        // instead of console.log
+        displayCalculation();
 
-        }
+        localStorage.setItem('calculation', calculation);
+      }
 
-        function setOperator(op) {
-
-            firstNumber = Number(document.getElementById('display').value);
-
-            operator = op;
-
-            document.getElementById('display').value = '';
-
-        }
-
-        function calculate() {
-
-            secondNumber = Number(document.getElementById('display').value);
-
-            if (operator === '+') {
-                result = firstNumber + secondNumber;
-            }
-            else if (operator === '-') {
-                result = firstNumber - secondNumber;
-            }
-            else if (operator === '*') {
-                result = firstNumber * secondNumber;
-            }
-            else if (operator === '/') {
-
-                if (secondNumber === 0) {
-                    result = 'Cannot divide by zero';
-                }
-                else {
-                    result = firstNumber / secondNumber;
-                }
-
-            }
-
-            document.getElementById('display').value = result;
-
-        }
-
-        function clearCalculator() {
-
-            firstNumber = '';
-            secondNumber = '';
-            operator = '';
-            result = '';
-
-            document.getElementById('display').value = '';
-
-        }
-
+      function displayCalculation() {
+        document.querySelector('.js-calculation')
+          .innerHTML = calculation;
+      }
     </script>
-
-</body>
+  </body>
 </html>
